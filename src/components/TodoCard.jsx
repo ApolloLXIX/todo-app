@@ -1,5 +1,5 @@
 export function TodoCard(props) {
-    const { todo, handleDeleteTodo, todoIndex, handleCompleteTodo } = props
+    const { todo, handleDeleteTodo, todoIndex, handleCompleteTodo, handleEditTodo, setEditOrAdd, editOrAdd, inputValue, setInputValue, setCurrentIndex} = props
 
     return (
         <div className="card todo-item">
@@ -9,6 +9,13 @@ export function TodoCard(props) {
                     handleCompleteTodo(todoIndex)
                 }} disabled={todo.complete} >
                     <h6>Done</h6>
+                </button>
+                <button onClick={() => {
+                    setEditOrAdd(!editOrAdd)
+                    setCurrentIndex(todoIndex)
+                    setInputValue('')
+                }} disabled={editOrAdd == false || todo.complete} >
+                    <h6>Edit</h6>
                 </button>
                 <button onClick={() => {
                     handleDeleteTodo(todoIndex)

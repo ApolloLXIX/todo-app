@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, use } from "react"
 import { Header } from "./components/Header"
 import { Tabs } from "./components/Tabs"
 import { TodoInput } from "./components/TodoInput"
@@ -22,6 +22,13 @@ function App() {
 
  const [selectedTab, setSelectedTab] = useState('Open')
 
+ const [editOrAdd, setEditOrAdd] = useState(true)
+
+ const [inputValue, setInputValue] = useState('')
+
+ const [currentIndex, setCurrentIndex] = useState(0)
+ 
+
  function handleAddTodo(newTodo) {
   const newTodoList = [...todos, {input: newTodo, complete: false }]
   setTodos(newTodoList)
@@ -35,6 +42,15 @@ function App() {
    newTodoList[index] = completedTodo
    setTodos(newTodoList)
    handleSavedData(newTodoList)
+ }
+
+ function handleEditTodo(newTodo, index) {
+   let newTodoList = [...todos]
+   let editedTodo = todos[index]
+   editedTodo['input'] = newTodo
+   newTodoList[index] = editedTodo
+   setTodos(newTodoList)
+   handleSavedData(newTodoList) 
  }
 
  function handleDeleteTodo(index) {
@@ -63,8 +79,8 @@ function App() {
     <>
       <Header todos={todos}/>
       <Tabs selectedTab= {selectedTab} setSelectedTab={setSelectedTab} todos={todos}/>
-      <TodoList handleCompleteTodo={handleCompleteTodo} handleDeleteTodo={handleDeleteTodo} selectedTab= {selectedTab} todos={todos} />
-      <TodoInput handleAddTodo={handleAddTodo}/>
+      <TodoList handleCompleteTodo={handleCompleteTodo} handleDeleteTodo={handleDeleteTodo} handleEditTodo={handleEditTodo} setEditOrAdd={setEditOrAdd} selectedTab= {selectedTab} todos={todos} editOrAdd={editOrAdd} setInputValue={setInputValue} setCurrentIndex={setCurrentIndex} />
+      <TodoInput handleEditTodo={handleEditTodo} handleAddTodo={handleAddTodo} setEditOrAdd={setEditOrAdd} editOrAdd={editOrAdd} inputValue={inputValue} setInputValue={setInputValue} currentIndex={currentIndex} />
     </>
   )
 }
